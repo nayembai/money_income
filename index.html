@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelVault — ছবি বিক্রি করে টাকা নিন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-fx">
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+</div>
+<canvas id="fx"></canvas>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="#" class="hdr-brand">
+      <div class="mark">📸</div>
+      <div>
+        <b>Pixel<span>Vault</span></b>
+        <small>Photo Marketplace</small>
+      </div>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#sell">Sell / বিক্রি</a>
+      <a href="#withdraw">Withdraw / উইথড্র</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-bal" id="balChip">
+      <div>
+        <small>Balance / ব্যালেন্স</small>
+        <b>৳<span id="walletBalance">0.00</span></b>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">
+      <span class="dot"></span> Live Auto-Sell Engine
+    </div>
+    <h1>ছবি বিক্রি করুন, <span class="g">সাথে সাথে টাকা নিন</span></h1>
+    <p>Upload any number of photos — they sell one by one in seconds and money lands in your balance automatically.<br>
+    <span style="color:#cbd5e1">যত খুশি ছবি আপলোড করুন — একটার পর একটা সেল হবে, আর টাকা সোজা আপনার ব্যালেন্সে যোগ হবে।</span></p>
+
+    <div class="hero-cta">
+      <a href="#sell" class="btn-main">📤 ছবি আপলোড করুন</a>
+      <a href="#withdraw" class="btn-ghost">💸 টাকা উইথড্র করুন</a>
+    </div>
+
+    <div class="trust">
+      <div class="t">
+        <b class="c">52K+</b>
+        <span>Active Users</span>
+      </div>
+      <div class="t">
+        <b class="g">2.4M</b>
+        <span>Photos Sold</span>
+      </div>
+      <div class="t">
+        <b class="gd">৳5.8Cr</b>
+        <span>Paid Out</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="lbl"><span class="d"></span> Live</div>
+    <div class="view">
+      <div class="roll">
+        Rakib (Chattogram) withdrew <b>৳2,400</b> via bKash &nbsp;•&nbsp; Tanvir sold 5 photos, earned <i>৳750</i> &nbsp;•&nbsp; Mim withdrew <b>৳5,000</b> via Nagad &nbsp;•&nbsp; Arif (Dhaka) earned <i>৳1,200</i> &nbsp;•&nbsp; Nusrat sold 8 photos, earned <i>৳1,200</i> &nbsp;•&nbsp; Sohan withdrew <b>৳3,000</b> via Finance &nbsp;•&nbsp; Farhan sold 4 photos, earned <i>৳600</i> &nbsp;•&nbsp; Sadia (Sylhet) earned <i>৳450</i> &nbsp;•
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="sec-head" style="margin-top:70px">
+    <div class="tag">How It Works / কীভাবে কাজ করে</div>
+    <h2>মাত্র তিনটি ধাপ</h2>
+    <p>নিচের ধাপগুলো অনুসরণ করুন — সেকেন্ডেই আয় শুরু হবে।</p>
+  </div>
+
+  <div class="steps-overview">
+    <div class="step-card">
+      <div class="num">১</div>
+      <h4>📤 ছবি আপলোড করুন</h4>
+      <p>গ্যালারি থেকে যত খুশি ছবি সিলেক্ট করুন। কোনো লিমিট নেই।</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step-card">
+      <div class="num">২</div>
+      <h4>⚡ অটো সেল হবে</h4>
+      <p>প্রতিটি ছবি সেকেন্ডেই সেল হবে, টাকা ব্যালেন্সে যোগ হবে।</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step-card">
+      <div class="num">৩</div>
+      <h4>💸 টাকা তুলুন</h4>
+      <p>বিকাশ / নগদ / ফাইন্যান্সে উইথড্র করুন। মিনিমাম ৳১০০০।</p>
+    </div>
+  </div>
+
+  <!-- SELL -->
+  <section id="sell" style="scroll-margin-top:80px">
+    <div class="sec-head" style="margin-top:60px">
+      <div class="tag">Step 1 — Sell Photos</div>
+      <h2>📤 ছবি আপলোড করুন</h2>
+      <p>নিচের বক্সে ট্যাপ করে ছবি সিলেক্ট করুন। সিলেক্ট করার সাথে সাথেই সেল শুরু হবে — কোনো বাটনে চাপ দিতে হবে না।</p>
+    </div>
+
+    <div class="sell-box">
+      <div class="sell-box-head">
+        <div class="lb">
+          <span class="n">১</span> Upload Zone / আপলোড
+        </div>
+        <div class="hint">👆 এখানে ট্যাপ করুন</div>
+      </div>
+
+      <label class="dropzone" id="dropzone">
+        <span class="dz-ic">🖼️</span>
+        <div class="dz-t">
+          Tap here to <u>select photos</u>
+          <small>ছবি সিলেক্ট করতে এখানে ক্লিক করুন</small>
+        </div>
+        <div class="dz-s">
+          Choose any number of photos — they sell one by one in seconds<br>
+          <span style="color:#cbd5e1">যত খুশি ছবি দিন — একটার পর একটা সেল হবে</span>
+        </div>
+        <div class="dz-pills">
+          <span class="dz-pill">📱 Gallery</span>
+          <span class="dz-pill">🖱️ Drag & Drop</span>
+          <span class="dz-pill">♾️ Unlimited</span>
+          <span class="dz-pill">⚡ Instant Sell</span>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" multiple>
+      </label>
+
+      <div class="preview-wrap" id="previewBox">
+        <div class="preview-hd">
+          <span class="l">📋 Your Photos / আপনার ছবি</span>
+          <span class="c" id="previewCount">0</span>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+
+        <div class="prog" id="progBox">
+          <div class="prog-top">
+            <span class="a" id="progLabel">Processing...</span>
+            <span class="b" id="progPercent">0%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+        </div>
+      </div>
+
+      <div id="receiptSlot"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="sec-head">
+      <div class="tag">Why PixelVault / কেন PixelVault</div>
+      <h2>আপনার জন্য যা যা আছে</h2>
+      <p>আপনার ছবির গ্যালারিকে আয়ে রূপ দেওয়ার সব সুবিধা এক জায়গায়।</p>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <div class="ic">🚀</div>
+        <h3>Ultra Fast Selling</h3>
+        <p>ছবি একটার পর একটা সেকেন্ডেই সেল হয় — কোনো অপেক্ষা নেই।</p>
+      </div>
+      <div class="feat">
+        <div class="ic">🔒</div>
+        <h3>Bank-Grade Security</h3>
+        <p>প্রতিটি ট্রানজেকশন এনক্রিপ্টেড। আপনার তথ্য সম্পূর্ণ সুরক্ষিত।</p>
+      </div>
+      <div class="feat">
+        <div class="ic">♾️</div>
+        <h3>Unlimited Uploads</h3>
+        <p>৫টা ছবি দিন বা ৫০০টা — কোনো লিমিট নেই। যত চান তত আয় করুন।</p>
+      </div>
+      <div class="feat">
+        <div class="ic">💰</div>
+        <h3>Fixed Rate ৳150</h3>
+        <p>প্রতিটি ছবি ৳১৫০ টাকায় সেল হয়। কোনো কমিশন নেই।</p>
+      </div>
+      <div class="feat">
+        <div class="ic">📱</div>
+        <h3>Works Everywhere</h3>
+        <p>মোবাইল, ট্যাবলেট, কম্পিউটার — যেকোনো ডিভাইস থেকে ব্যবহার করুন।</p>
+      </div>
+      <div class="feat">
+        <div class="ic">⚡</div>
+        <h3>Instant Withdraw</h3>
+        <p>বিকাশ, নগদ বা ফাইন্যান্সে টাকা তুলুন — ৫-৩০ মিনিটে পৌঁছে যাবে।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="sec-head">
+      <div class="tag">Loved by Creators</div>
+      <h2>যারা আয় করছেন তাদের কথা</h2>
+      <p>হাজারো ক্রিয়েটর ইতিমধ্যেই তাদের গ্যালারি থেকে আয় করছেন।</p>
+    </div>
+
+    <div class="tst-grid">
+      <div class="tst">
+        <div class="stars">★★★★★</div>
+        <p>"একবারে ৪০টা ছবি আপলোড করেছিলাম, মিনিটেই ৳৬,০০০ যোগ হয়েছে। বিকাশে সাথে সাথেই উইথড্র করেছি।"</p>
+        <div class="who">
+          <div class="av a1">R</div>
+          <div>
+            <b>Rakib Hossain</b>
+            <span>চট্টগ্রাম</span>
+          </div>
+        </div>
+      </div>
+      <div class="tst">
+        <div class="stars">★★★★★</div>
+        <p>"অটো সেল এত ফাস্ট যে চোখে লাগে। সবচেয়ে ভালো দিক — একটা বাটনেও চাপ দিতে হয় না, শুধু সিলেক্ট করলেই হয়।"</p>
+        <div class="who">
+          <div class="av a2">M</div>
+          <div>
+            <b>Mim Akter</b>
+            <span>ঢাকা</span>
+          </div>
+        </div>
+      </div>
+      <div class="tst">
+        <div class="stars">★★★★★</div>
+        <p>"প্রথমে সন্দেহ ছিল, কিন্তু পেআউট রিয়েল। গত সপ্তাহে নগদে ৳৩,০০০ তুলেছি। দুর্দান্ত সিস্টেম।"</p>
+        <div class="who">
+          <div class="av a3">T</div>
+          <div>
+            <b>Tanvir Ahmed</b>
+            <span>সিলেট</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WITHDRAW -->
+  <section id="withdraw" class="wd-sec">
+    <div class="sec-head" style="margin-top:0">
+      <div class="tag">Step 2 — Withdraw Money</div>
+      <h2>💸 টাকা উইথড্র করুন</h2>
+      <p>আপনার পেমেন্ট মেথড সিলেক্ট করুন, নাম্বার ও এমাউন্ট দিন — তারপর রিকোয়েস্ট পাঠান।</p>
+    </div>
+
+    <div class="wd-panel" id="wdPanel">
+      <div class="wd-panel-head">
+        <div class="lb">
+          <span class="n">২</span> Withdraw Zone / উইথড্র
+        </div>
+        <div class="hint">👇 নিচের ফর্মটি পূরণ করুন</div>
+      </div>
+
+      <div class="wd-bal">
+        <div>
+          <small>Available Balance / ব্যালেন্স</small>
+          <div class="amt">৳<span id="wdBalance">0.00</span></div>
+        </div>
+        <div class="min">
+          Minimum Withdraw / মিনিমাম
+          <b>৳1,000</b>
+        </div>
+      </div>
+
+      <div class="wd-methods" id="wdMethods">
+        <div class="wm" data-method="bKash">
+          <div class="logo bk">b</div>
+          <div class="info">
+            <b>bKash</b>
+            <span>বিকাশ - মোবাইল ব্যাংকিং</span>
+          </div>
+          <div class="ck">✓</div>
+        </div>
+        <div class="wm" data-method="Nagad">
+          <div class="logo ng">ন</div>
+          <div class="info">
+            <b>Nagad</b>
+            <span>নগদ - ডাক বিভাগ</span>
+          </div>
+          <div class="ck">✓</div>
+        </div>
+        <div class="wm" data-method="Finance">
+          <div class="logo fn">F</div>
+          <div class="info">
+            <b>Finance</b>
+            <span>ফাইন্যান্স - ব্যাংক</span>
+          </div>
+          <div class="ck">✓</div>
+        </div>
+      </div>
+
+      <div class="wd-fields">
+        <div class="fld">
+          <label>Account Number <small>(অ্যাকাউন্ট নম্বর)</small></label>
+          <input type="tel" id="wdNumber" placeholder="01XXXXXXXXX" inputmode="numeric" maxlength="11">
+        </div>
+        <div class="fld">
+          <label>Amount ৳ <small>(পরিমাণ)</small></label>
+          <input type="number" id="wdAmount" placeholder="Minimum 1000" min="1000">
+          <div class="quick">
+            <span data-amt="1000">৳1,000</span>
+            <span data-amt="2000">৳2,000</span>
+            <span data-amt="5000">৳5,000</span>
+            <span data-amt="10000">৳10,000</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="wd-btn" id="wdBtn" disabled>💸 Request Withdraw / উইথড্র রিকোয়েস্ট</button>
+      <div class="wd-note">
+        ⚡ <b>Instant Processing</b> — সাধারণত ৫-৩০ মিনিটেই পৌঁছে যায়<br>
+        নিরাপদ ও এনক্রিপ্টেড ট্রানজ্যাকশন
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <div class="tag">FAQ / সাধারণ প্রশ্ন</div>
+      <h2>সাধারণ জিজ্ঞাসা</h2>
+      <p>শুরু করার আগে যা যা জানা দরকার।</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq">
+        <div class="q">একবারে কতগুলো ছবি আপলোড করা যাবে? <span class="ico">+</span></div>
+        <div class="a"><p>কোনো লিমিট নেই। ৫টা, ৫০টা বা ৫০০টা — যত খুশি আপলোড করুন। প্রতিটি ছবির জন্য ৳১৫০ করে আপনার ব্যালেন্সে যোগ হবে।</p></div>
+      </div>
+      <div class="faq">
+        <div class="q">সেল শুরু করতে কি কোনো বাটনে চাপ দিতে হবে? <span class="ico">+</span></div>
+        <div class="a"><p>না। আপনি ছবি সিলেক্ট করার সাথে সাথেই অটো সেল ইঞ্জিন চালু হয়ে যায়। প্রতিটি ছবি সেকেন্ডেই সেল হয়ে যায়।</p></div>
+      </div>
+      <div class="faq">
+        <div class="q">মিনিমাম উইথড্র কত? <span class="ico">+</span></div>
+        <div class="a"><p>মিনিমাম উইথড্র ৳১,০০০। আপনি বিকাশ, নগদ বা ফাইন্যান্স — যেকোনো একটায় টাকা তুলতে পারবেন।</p></div>
+      </div>
+      <div class="faq">
+        <div class="q">উইথড্র কতক্ষণে পৌঁছায়? <span class="ico">+</span></div>
+        <div class="a"><p>সাধারণত ৫-৩০ মিনিটের মধ্যে পৌঁছে যায়। বিশেষ ক্ষেত্রে ২৪ ঘণ্টা পর্যন্ত লাগতে পারে।</p></div>
+      </div>
+      <div class="faq">
+        <div class="q">আমার তথ্য কি নিরাপদ? <span class="ico">+</span></div>
+        <div class="a"><p>হ্যাঁ, সম্পূর্ণ নিরাপদ। প্রতিটি ট্রানজেকশন এনক্রিপ্টেড। আপনার ছবি বা তথ্য তৃতীয় পক্ষের সাথে শেয়ার করা হয় না।</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="logo-row">
+      <div class="mark">📸</div>
+      <b>Pixel<span>Vault</span></b>
+    </div>
+    <p>© 2025 PixelVault — Premium Photo Marketplace<br>All rights reserved.</p>
+    <div class="ccb">Powered by CCB</div>
+  </footer>
+
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="script.js"></script>
+</body>
+  </html>
